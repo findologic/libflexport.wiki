@@ -1,43 +1,40 @@
-# Welcome to the libflexport wiki
-
 ## TOC
-* [Welcome to the libflexport wiki](#welcome-to-the-libflexport-wiki)
-  * [General information](#general-information)
-    * [Naming conventions](#naming-conventions)
-  * [Basic Usage](#basic-usage)
-    * [Loading the library into the project](#loading-the-library-into-the-project)
-      * [Composer](#composer)
-        * [With globally autoloaded composer packages](#with-globally-autoloaded-composer-packages)
-        * [With manually included autoload file](#with-manually-included-autoload-file)
-    * [Initializing the exporter with a specific type](#initializing-the-exporter-with-a-specific-type)
-      * [XML](#xml)
-      * [CSV](#csv)
-    * [Creating an item with the exporter instance](#creating-an-item-with-the-exporter-instance)
-    * [Adding elements](#adding-elements)
-      * [Basic](#basic)
-      * [Data elements](#data-elements)
-        * [Ordernumber](#ordernumber)
-        * [Name](#name)
-        * [Summary](#summary)
-        * [Description](#description)
-        * [Price](#price)
-        * [Url](#url)
-        * [Image](#image)
-        * [Keyword](#keyword)
-        * [Usergroup](#usergroup)
-        * [Bonus](#bonus)
-        * [Salesfrequency](#salesfrequency)
-        * [DateAdded](#dateadded)
-        * [Sort](#sort)
-        * [Attributes](#attributes)
-        * [Properties](#properties)
-    * [Finish exporting](#finish-exporting)
+* [General information](#general-information)
+* [Naming conventions](#naming-conventions)
+* [Basic Usage](#basic-usage)
+* [Loading the library into the project](#loading-the-library-into-the-project)
+  * [Composer](#composer)
+    * [With globally autoloaded composer packages](#with-globally-autoloaded-composer-packages)
+    * [With manually included autoload file](#with-manually-included-autoload-file)
+* [Initializing the exporter with a specific type](#initializing-the-exporter-with-a-specific-type)
+  * [XML](#xml)
+  * [CSV](#csv)
+* [Creating an item with the exporter instance](#creating-an-item-with-the-exporter-instance)
+* [Adding elements](#adding-elements)
+  * [Basic](#basic)
+  * [Data elements](#data-elements)
+    * [Ordernumber](#ordernumber)
+    * [Name](#name)
+    * [Summary](#summary)
+    * [Description](#description)
+    * [Price](#price)
+    * [Url](#url)
+    * [Image](#image)
+    * [Keyword](#keyword)
+    * [Usergroup](#usergroup)
+    * [Bonus](#bonus)
+    * [Salesfrequency](#salesfrequency)
+    * [DateAdded](#dateadded)
+    * [Sort](#sort)
+    * [Attributes](#attributes)
+    * [Properties](#properties)
+* [Finish exporting](#finish-exporting)
 
 ## General information
 
 This project is offically maintained by FINDOLOGIC. It provides a export library written in PHP which generates a XML or CSV according to the FINDOLOGIC export patterns. Before using this library you should understand how a export file should look like. See [https://docs.findologic.com](https://docs.findologic.com/doku.php?id=export_patterns) for further information.
 
-**The CSV-Export is UNDER CONSTRUCTION and not intended to be used in production!**
+**The CSV-Export is experimental and not intended to be used in production!**
 
 ### Naming conventions
 
@@ -124,7 +121,7 @@ use FINDOLOGIC\Export\Exporter;
 $exporter = Exporter::create(Exporter::TYPE_XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
-
+$item->addPrice(44.8);
 ```
 
 ---
@@ -140,11 +137,9 @@ For most of the elements there is a easy way to add an element to the item by ca
 ```php
 <?php
 
-/**
- * Replace the placeholder <Elementtype> with the element you want to add.
- * Usergroup is supported by most of the elements. See XML export patterns for
- * more information.
- */
+ // Replace the placeholder <Elementtype> with the element you want to add.
+ // Usergroup is supported by most of the elements. See XML export patterns for
+ // more information.
 $item->addElementtype('value', 'usergroup');
 ```
 
@@ -182,7 +177,7 @@ $item->setAllElementtypes($arrayOfElements);
 
 #### Data elements
 
-NOTE! The examples show the easiest way to add an element to the item.
+NOTE! The examples show the shortest way to add an element to the item.
 
 ##### Ordernumber
 
@@ -254,7 +249,7 @@ $item->addPrice(44.8);
 
 ##### Url
 
-The added URL must include the `http://` or `https://` protocol.
+The added URL must include the `https://` or `http://` protocol.
 
 ```php
 <?php
@@ -269,7 +264,7 @@ $item->addUrl('https://www.store.com/produkt/detail/link.html');
 
 ##### Image
 
-The URL of the images must include the `http://` or `https://` protocol.
+The URL of the images must include the `https://` or `http://` protocol.
 
 ```php
 <?php
