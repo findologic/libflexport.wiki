@@ -33,7 +33,7 @@
 
 ## General information
 
-This project is offically maintained by FINDOLOGIC. It provides a export library written in PHP which generates a XML or CSV according to the FINDOLOGIC export patterns. Before using this library you should understand how a export file should look like. See [https://docs.findologic.com](https://docs.findologic.com/doku.php?id=export_patterns) for further information.
+This project is officially maintained by FINDOLOGIC. It provides a export library written in PHP which generates a XML or CSV according to the FINDOLOGIC export patterns. Before using this library you should understand how a export file should look like. See [https://docs.findologic.com](https://docs.findologic.com/doku.php?id=export_patterns) for further information.
 
 **The CSV-Export is experimental and not intended to be used in production!**
 
@@ -41,9 +41,9 @@ This project is offically maintained by FINDOLOGIC. It provides a export library
 
 | Term       | Meaning                                                                                                               |
 |------------|-----------------------------------------------------------------------------------------------------------------------|
-| item       | An item represents a product in the feed                                                                              |
-| elements   | Elements in the following context are blocks in the feed which are added to the item such as an attribute or property |
-| attributes | Attributes are better know as filters which are configurable via the FINDOLOGIC customer account                      |
+| item       | An item represents a product in the feed.                                                                              |
+| elements   | Elements in the following context are blocks in the feed which are added to the item such as an attribute or property. |
+| attributes | Attributes are better known as filters which are configurable via the FINDOLOGIC customer account.                      |
 | properties | Properties are used to display additional information of the product.                                                 |
 
 ---
@@ -56,7 +56,7 @@ This project is offically maintained by FINDOLOGIC. It provides a export library
 
 #### Composer
 
-It is recommended to use composer to install the library in the project as most shopsystems come with composer support upfront. If you don't know how to use composer open [the following documentation](https://getcomposer.org/doc/01-basic-usage.md).
+It is recommended to use composer to install the library in the project as most shopsystems come with composer support upfront. If you don't know how to use composer open [https://getcomposer.org/doc/01-basic-usage.md](https://getcomposer.org/doc/01-basic-usage.md).
 
 ```
 $ composer require findologic/libflexport
@@ -131,7 +131,7 @@ $item->addPrice(44.8);
 
 #### Basic
 
-The following code is for demonstration only!
+The following code is for demonstration purposes only!
 
 For most of the elements there is a easy way to add an element to the item by calling the following schema.
 
@@ -393,7 +393,7 @@ $item->addAttribute(new Attribute('attributename', $attributeValues));
 
 ##### Properties
 
-Properies are the most complex element types. Please have a look at the following examples to get a clue on how to use them.
+Properties are the most complex element types. Please have a look at the following examples to get a clue on how to use them.
 
 It is recommended to use the first example (via setter method) if there are no usergroups needed.
 
@@ -427,7 +427,7 @@ $item->addProperty(new Property('propertyname', $propertValues););
 
 ### Finish exporting
 
-The parameters of the exporters `serializeItems`-method should depend on the exported items, the start if implemented, the count of the current export step and the total products available in the shop.
+The parameters of the exporters `serializeItems`-method should depend on the exported items. The docblock gives more detailed information.
 
 If all items are exported at once, the `start` should be `0`, the `count` and `total` parameter should reflect the number of products exported (count of `$itemsCollection`).
 
