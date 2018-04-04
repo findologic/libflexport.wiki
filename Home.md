@@ -459,7 +459,7 @@ Here is a list of the possible errors that could occure while using the library:
 | Exception       | Meaning |
 |------------|-------------------------------|
 | **ItemsExceedCountValueException**| More items were added to the `\Exporter`-object via the `$count`-parameter. |
-| **ImagesWithoutUsergroupMissingException** | There are only images added with usergroups to the item. |
+| **ImagesWithoutUsergroupMissingException** | There were only images with usergroups added to the item. |
 | **BaseImageMissingException** | No base image (`\Image` of type default) was added to the item. |
 | **EmptyValueNotAllowedException** | This happens if you try to add empty values (like a string `->addValue("")`) to an element of the item. |
 | **ValueIsNotNumericException** | The added value of element is not **numeric** (e.g. `\Price` element). |
