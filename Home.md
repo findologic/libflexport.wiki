@@ -458,13 +458,13 @@ Here is a list of the possible errors that could occure while using the library:
 
 | Exception       | Meaning |
 |------------|-------------------------------|
-| **ItemsExceedCountValueException**| This will be thrown if there are more items added to the exporter object than set via the count parameter. |
-| **ImagesWithoutUsergroupMissingException** | This will be thrown if only images with usergroups are added to the item. |
-| **BaseImageMissingException** | This will be thrown when there are no base images (`\Image` of type default) added to the item. |
+| **ItemsExceedCountValueException**| More items were added to the `\Exporter`-object via the `$count`-parameter. |
+| **ImagesWithoutUsergroupMissingException** | There are only images added with usergroups to the item. |
+| **BaseImageMissingException** | No base image (`\Image` of type default) was added to the item. |
 | **EmptyValueNotAllowedException** | This happens if you try to add empty values (like a string `->addValue("")`) to an element of the item. |
-| **ValueIsNotNumericException** | This happens if the added value of an element is not **numeric** (e.g. `\Price` element). |
-| **ValueIsNotUrlException** | This will occure if the added value to an `\Url` or `\Image` element is not a valid URL. The protocol of the link has to be `https://` or `http://`. |
-| **ValueIsNotIntegerException** | This happens if the added value ist not an integer. |
-| **ValueIsNotPositiveIntegerException** | This happens if the added value is not a positive integer. |
-| **DuplicateValueForUsergroupException** | This happens if the same key and usergroup are added to a property element.  |
-| **PropertyKeyNotAllowedException** | This happens if the key of a element has one of the following schema: `/image\d+/`, `/thumbnail\d+/` or `/ordernumber/` |
+| **ValueIsNotNumericException** | The added value of element is not **numeric** (e.g. `\Price` element). |
+| **ValueIsNotUrlException** | The added value to an `\Url` or `\Image` element is not a valid URL. The protocol of the link has to be `https://` or `http://`. |
+| **ValueIsNotIntegerException** |The added value ist not an integer. |
+| **ValueIsNotPositiveIntegerException** | The added value is not a positive integer. |
+| **DuplicateValueForUsergroupException** | There were multiple entries with the same key and usergroup added to the property element.  |
+| **PropertyKeyNotAllowedException** | The key of the property element is reserverd and has one of the following patterns: `/image\d+/`, `/thumbnail\d+/` or `/ordernumber/` |
