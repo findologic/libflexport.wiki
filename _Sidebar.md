@@ -32,3 +32,4 @@
         * [Attributes](https://github.com/findologic/libflexport/wiki#attributes)
         * [Properties](https://github.com/findologic/libflexport/wiki#properties)
     * [Finish exporting](https://github.com/findologic/libflexport/wiki#finish-exporting)
+    * [Exceptions](https://github.com/findologic/libflexport/wiki#exceptions)
