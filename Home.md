@@ -28,14 +28,13 @@
     * [Sort](#sort)
     * [Attributes](#attributes)
     * [Properties](#properties)
+    * [CSV specific elements](#csv-specific-elements)
 * [Finish exporting](#finish-exporting)
 * [Exceptions](#exceptions)
 
 ## General information
 
 This project is officially maintained by FINDOLOGIC. It provides a export library written in PHP which generates a XML or CSV according to the FINDOLOGIC export patterns. Before using this library you should understand how a export file should look like. See [https://docs.findologic.com](https://docs.findologic.com/doku.php?id=export_patterns) for further information.
-
-**The CSV-Export is experimental and not intended to be used in production!**
 
 ### Naming conventions
 
@@ -108,6 +107,9 @@ $exporter = Exporter::create(Exporter::TYPE_XML);
 use FINDOLOGIC\Export\Exporter;
 
 $exporter = Exporter::create(Exporter::TYPE_CSV);
+
+// Information about properties added has to be provided when initializing the CSV-Exporter
+$exporter = Exporter::create(Exporter::TYPE_CSV, 20, [ 'sale', 'anotherproperty' ]);
 ```
 
 ### Creating an item with the exporter instance
@@ -138,9 +140,11 @@ For most of the elements there is a easy way to add an element to the item by ca
 ```php
 <?php
 
- // Replace the placeholder <Elementtype> with the element you want to add.
- // Usergroup is supported by most of the elements. See XML export patterns for
- // more information.
+/**
+ * Replace the placeholder <Elementtype> with the element you want to add.
+ * Usergroup is supported by most of the elements. See XML export patterns for
+ * more information.
+ */
 $item->addElementtype('value', 'usergroup');
 ```
 
@@ -250,7 +254,7 @@ $item->addPrice(44.8);
 
 ##### Url
 
-The added URL must include the `https://` or `http://` protocol.
+The added URL must include the `https://` or `http://` protocol. For the CSV export, it is allowed to add relative url links.
 
 ```php
 <?php
@@ -265,7 +269,7 @@ $item->addUrl('https://www.store.com/produkt/detail/link.html');
 
 ##### Image
 
-The URL of the images must include the `https://` or `http://` protocol.
+The URL of the images must include the `https://` or `http://` protocol. For the CSV export, it is allowed to add relative url links.
 
 ```php
 <?php
@@ -414,13 +418,32 @@ $propertyElement->addValue('propertyvalue1');
 $propertyElement->addValue('propertyvalue2', 'partner');
 $item->addProperty($propertyElement);
 
-// Alternative usage
-// The array key of each entry in the array is the usergroup and the assigne value is the property value
+/**
+ * Alternative usage
+ * The array key of each entry in the array is the usergroup and the assigne value is the property value 
+ */
 $propertValues = [
 '' => 'propertyvalue for general usergroup',
 'partner' => 'propertyvalue for usergroup partner'
 ];
-$item->addProperty(new Property('propertyname', $propertValues););
+$item->addProperty(new Property('propertyname', $propertValues));
+```
+
+##### CSV specific elements
+
+To make sure all the features available for the csv export, you have the possibility to add entries for max price, instead price and taxrate.
+
+```php
+<?php
+
+use FINDOLOGIC\Export\Exporter;
+
+$exporter = Exporter::create(Exporter::TYPE_CSV);
+
+$item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
+$item->setInsteadPrice(50);
+$item->setMaxPrice(47);
+$item->setTaxRate(20);
 ```
 
 ---
@@ -468,3 +491,6 @@ Here is a list of the possible errors that could occure while using the library:
 | **ValueIsNotPositiveIntegerException** | The added value is not a positive integer. |
 | **DuplicateValueForUsergroupException** | There were multiple entries with the same key and usergroup added to the property element.  |
 | **PropertyKeyNotAllowedException** | The key of the property element is reserverd and has one of the following patterns: `/image\d+/`, `/thumbnail\d+/` or `/ordernumber/` |
+| **InvalidUrlException** | The value is not a valid url. |
+| **UnsupportedValueException** | The value added to the item is not supported for the XML export. |
+| **BadPropertyKeyException** | The property key must not exist of tabs and line feed characters. |

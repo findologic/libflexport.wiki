@@ -31,5 +31,6 @@
         * [Sort](https://github.com/findologic/libflexport/wiki#sort)
         * [Attributes](https://github.com/findologic/libflexport/wiki#attributes)
         * [Properties](https://github.com/findologic/libflexport/wiki#properties)
+        * [CSV specific elements](https://github.com/findologic/libflexport/wiki#csv-specific-elements)
     * [Finish exporting](https://github.com/findologic/libflexport/wiki#finish-exporting)
     * [Exceptions](https://github.com/findologic/libflexport/wiki#exceptions)
