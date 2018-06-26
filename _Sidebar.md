@@ -3,7 +3,7 @@
 * [Examples](https://github.com/findologic/libflexport/tree/master/examples)
 * **[Documentation](https://github.com/findologic/libflexport/wiki)**
   * [General information](https://github.com/findologic/libflexport/wiki#general-information)
-    * [Naming conventions](https://github.com/findologic/libflexport/wiki#naming-conventions)
+    * [Terminology](https://github.com/findologic/libflexport/wiki#terminology)
   * [Basic Usage](https://github.com/findologic/libflexport/wiki#basic-usage)
     * [Loading the library into the project](https://github.com/findologic/libflexport/wiki#loading-the-library-into-the-project)
       * [Composer](https://github.com/findologic/libflexport/wiki#composer)

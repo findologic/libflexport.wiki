@@ -1,6 +1,6 @@
 ## TOC
 * [General information](#general-information)
-* [Naming conventions](#naming-conventions)
+* [Terminology](#terminology)
 * [Basic Usage](#basic-usage)
 * [Loading the library into the project](#loading-the-library-into-the-project)
   * [Composer](#composer)
@@ -36,7 +36,7 @@
 
 This project is officially maintained by FINDOLOGIC. It provides a export library written in PHP which generates a XML or CSV according to the FINDOLOGIC export patterns. Before using this library you should understand how a export file should look like. See [https://docs.findologic.com](https://docs.findologic.com/doku.php?id=export_patterns) for further information.
 
-### Naming conventions
+### Terminology
 
 | Term       | Meaning                                                                                                               |
 |------------|-----------------------------------------------------------------------------------------------------------------------|
