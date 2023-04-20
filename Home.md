@@ -6,6 +6,7 @@
   * [Composer](#composer)
     * [With globally autoloaded composer packages](#with-globally-autoloaded-composer-packages)
     * [With manually included autoload file](#with-manually-included-autoload-file)
+* [Existing examples](#existing-examples)
 * [Initializing the exporter with a specific type](#initializing-the-exporter-with-a-specific-type)
   * [XML](#xml)
   * [CSV](#csv)
@@ -85,6 +86,13 @@ use FINDOLOGIC\Export\Exporter;
 
 ---
 
+### Existing examples
+
+The repository already includes some examples for CSV and XML:
+https://github.com/findologic/libflexport/tree/develop/examples
+
+---
+
 ### Initializing the exporter with a specific type
 
 Calling the method `Exporter::create()` with a type is **required**.
@@ -94,9 +102,10 @@ Calling the method `Exporter::create()` with a type is **required**.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 ```
 
 #### CSV
@@ -104,12 +113,19 @@ $exporter = Exporter::create(Exporter::TYPE_XML);
 ```php
 <?php
 
+use FINDOLOGIC\Export\CSV\CSVConfig;
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_CSV);
+$exporter = Exporter::create(ExporterType::CSV);
 
-// Information about properties added has to be provided when initializing the CSV-Exporter
-$exporter = Exporter::create(Exporter::TYPE_CSV, 20, [ 'sale', 'anotherproperty' ]);
+// Information about properties, attributes and images added has to be provided when initializing the CSV-Exporter
+$csvConfig = new CSVConfig(
+    availableProperties: [ 'sale','anotherproperty' ],
+    availableAttributes: [ 'cat', 'vendor'],
+    imageCount: 3,
+);
+$exporter = Exporter::create(ExporterType::CSV, 20, $csvConfig);
 ```
 
 ### Creating an item with the exporter instance
