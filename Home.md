@@ -19,17 +19,17 @@
     * [Summary](#summary)
     * [Description](#description)
     * [Price](#price)
+    * [OverriddenPrice](#overriddenPrice)
     * [Url](#url)
     * [Image](#image)
     * [Keyword](#keyword)
-    * [Usergroup](#usergroup)
+    * [Group](#group)
     * [Bonus](#bonus)
     * [Salesfrequency](#salesfrequency)
     * [DateAdded](#dateadded)
     * [Sort](#sort)
     * [Attributes](#attributes)
     * [Properties](#properties)
-    * [CSV specific elements](#csv-specific-elements)
 * [Finish exporting](#finish-exporting)
 * [Exceptions](#exceptions)
 
@@ -135,9 +135,10 @@ Please have in mind, that the item has to have at least a price set.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addPrice(44.8);
@@ -205,10 +206,11 @@ NOTE! The examples show the shortest way to add an element to the item.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 use FINDOLOGIC\Export\Data\Ordernumber;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addOrdernumber(new Ordernumber('13132452'));
@@ -219,9 +221,10 @@ $item->addOrdernumber(new Ordernumber('13132452'));
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addName('Productname');
@@ -232,9 +235,10 @@ $item->addName('Productname');
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addSummary('A short description of the product!');
@@ -245,9 +249,10 @@ $item->addSummary('A short description of the product!');
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addDescription('Here should be the detailed description of the product!');
@@ -260,12 +265,29 @@ The price may not be empty and must be a numeric value like an integer or float.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addPrice(44.8);
+```
+
+##### OverriddenPrice
+
+The overridden price may not be empty and must be a numeric value like an integer or float.
+
+```php
+<?php
+
+use FINDOLOGIC\Export\Enums\ExporterType;
+use FINDOLOGIC\Export\Exporter;
+
+$exporter = Exporter::create(ExporterType::XML);
+
+$item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
+$item->addOverriddenPrice(55.8);
 ```
 
 ##### Url
@@ -275,9 +297,10 @@ The added URL must include the `https://` or `http://` protocol. For the CSV exp
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addUrl('https://www.store.com/produkt/detail/link.html');
@@ -290,16 +313,18 @@ The URL of the images must include the `https://` or `http://` protocol. For the
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
+use FINDOLOGIC\Export\Enums\ImageType;
 use FINDOLOGIC\Export\Exporter;
 use FINDOLOGIC\Export\Data\Image;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addImage(new Image('https://www.store.com/link/to/image.jpg'));
 
 // Adding a additonal thumbnail image
-$item->addImage(new Image('https://www.store.com/link/to/image/thumbnail.jpg', Image::TYPE_THUMBNAIL));
+$item->addImage(new Image('https://www.store.com/link/to/image/thumbnail.jpg', ImageType::THUMBNAIL));
 ```
 
 ##### Keyword
@@ -307,27 +332,29 @@ $item->addImage(new Image('https://www.store.com/link/to/image/thumbnail.jpg', I
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 use FINDOLOGIC\Export\Data\Keyword;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addKeyword(new Keyword('Keyword'));
 ```
 
-##### Usergroup
+##### Group
 
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 use FINDOLOGIC\Export\Data\Usergroup;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
-$item->addUsergroup(new Usergroup('usergroup'));
+$item->addGroup(new Usergroup('group1'));
 ```
 
 ##### Bonus
@@ -337,9 +364,10 @@ The bonus value may not be empty and must be a numeric value like an integer or 
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addBonus(3);
@@ -352,9 +380,10 @@ The salesfrequency element may not be empty and must be a non negative integer.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addSalesFrequency(5);
@@ -367,9 +396,10 @@ The value of the date added element must be a `\DateTime`-object.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addDateAdded(new \DateTime());
@@ -382,9 +412,10 @@ The sort element may not be empty and must be an integer.
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $item->addSort(5);
@@ -397,10 +428,11 @@ The added attribute values must not be empty and have to be collected in an arra
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 use FINDOLOGIC\Export\Data\Attribute;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 $attributeValues = [
@@ -420,11 +452,12 @@ It is recommended to use the first example (via setter method) if there are no u
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
 use FINDOLOGIC\Export\Data\Property;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
 
@@ -444,25 +477,6 @@ $propertValues = [
 ];
 $item->addProperty(new Property('propertyname', $propertValues));
 ```
-
-##### CSV specific elements
-
-To make sure all the features available for the csv export, you have the possibility to add entries for max price, instead price and taxrate.
-
-```php
-<?php
-
-use FINDOLOGIC\Export\Exporter;
-
-$exporter = Exporter::create(Exporter::TYPE_CSV);
-
-$item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
-$item->setInsteadPrice(50);
-$item->setMaxPrice(47);
-$item->setTaxRate(20);
-```
-
----
 
 ### Finish exporting
 
