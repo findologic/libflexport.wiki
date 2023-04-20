@@ -30,6 +30,8 @@
     * [Sort](#sort)
     * [Attributes](#attributes)
     * [Properties](#properties)
+    * [Variants](#variants)
+    * [Visibility](#visibility)
 * [Finish exporting](#finish-exporting)
 * [Exceptions](#exceptions)
 
@@ -476,6 +478,48 @@ $propertValues = [
 'partner' => 'propertyvalue for usergroup partner'
 ];
 $item->addProperty(new Property('propertyname', $propertValues));
+```
+
+##### Variants
+
+The variants of the product. When using variants, usergroups are not allowed within any other data element.
+
+```php
+<?php
+
+use FINDOLOGIC\Export\Enums\ExporterType;
+use FINDOLOGIC\Export\Exporter;
+
+$exporter = Exporter::create(ExporterType::XML);
+
+$itemId = '01120c948ad41a2284ad9f0402fbc7d';
+$variantId = '5444bb0aa92841858ac47ef71c9cbab9';
+
+$item = $exporter->createItem($itemId);
+$variant = $exporter->createVariant($variantId, $itemId);
+
+...
+$variant->addName('Variant 1')
+...
+
+$item->addVariant($variant);
+```
+
+##### Visibility
+
+Define if a product should be visible or hidden.
+
+```php
+<?php
+
+use FINDOLOGIC\Export\Enums\ExporterType;
+use FINDOLOGIC\Export\Exporter;
+
+$exporter = Exporter::create(ExporterType::XML);
+
+$item = $exporter->createItem('01120c948ad41a2284ad9f0402fbc7d');
+$item->addVisibility(true, 'usergroup1');
+$item->addVisibility(false, 'usergroup2');
 ```
 
 ### Finish exporting
