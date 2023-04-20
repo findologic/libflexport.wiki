@@ -531,9 +531,10 @@ If all items are exported at once, the `start` should be `0`, the `count` and `t
 ```php
 <?php
 
+use FINDOLOGIC\Export\Enums\ExporterType;
 use FINDOLOGIC\Export\Exporter;
 
-$exporter = Exporter::create(Exporter::TYPE_XML);
+$exporter = Exporter::create(ExporterType::XML);
 
 $itemsCollection = [];
 
